@@ -22,9 +22,16 @@ def add(d):
         domains.add(d)
 
 def fetch(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "shadowrocket-rules-build"})
-    with urllib.request.urlopen(req, timeout=60) as r:
-        return r.read().decode("utf-8", "ignore")
+    import time
+    for attempt in range(5):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "shadowrocket-rules-build"})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return r.read().decode("utf-8", "ignore")
+        except Exception:
+            if attempt == 4:
+                raise
+            time.sleep(5 * (attempt + 1))
 
 # blackmatrix7 Proxy domain list (one suffix per line)
 for line in fetch(SOURCES["blackmatrix7"]).splitlines():
@@ -109,3 +116,45 @@ conf = [
 (ROOT / "BlockedProxy.conf").write_text("\n".join(conf))
 
 print(f"domains={len(keep)} keywords={len(kw)} ips={len(ips)}")
+
+# ---- AdBlock ruleset (REJECT): splash ads / ad SDKs ----
+AD_SOURCES = {
+    "acl4ssr_banad": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/BanAD.list",
+    "acl4ssr_banprogramad": "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/BanProgramAD.list",
+    "blackmatrix7_advertising": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Advertising/Advertising.list",
+}
+ad_rules = set()
+for url in AD_SOURCES.values():
+    for line in fetch(url).splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        p = line.split(",")
+        if len(p) >= 2 and p[0] in ("DOMAIN", "DOMAIN-SUFFIX", "DOMAIN-KEYWORD"):
+            ad_rules.add(f"{p[0]},{p[1].lower()}")
+for line in (ROOT / "custom-ads.txt").read_text().splitlines():
+    line = line.strip()
+    if line and not line.startswith("#"):
+        ad_rules.add(line)
+# drop suffixes already covered by a parent suffix in the set
+ad_suffixes = {r.split(",", 1)[1] for r in ad_rules if r.startswith("DOMAIN-SUFFIX,")}
+ad_keep = []
+for r in sorted(ad_rules):
+    if r.startswith("DOMAIN-SUFFIX,"):
+        d = r.split(",", 1)[1]
+        parts = d.split(".")
+        if any(".".join(parts[i:]) in ad_suffixes for i in range(1, len(parts) - 1)):
+            continue
+    ad_keep.append(r)
+ad_header = [
+    "# NAME: AdBlock",
+    "# App 启动广告/广告 SDK（穿山甲、广点通、Google Ads 等）-> REJECT",
+    f"# UPDATED: {today}",
+    f"# TOTAL: {len(ad_keep)}",
+    "# SOURCES: ACL4SSR BanAD + BanProgramAD + blackmatrix7 Advertising + custom-ads.txt",
+    "# USAGE: RULE-SET,<this-file-url>,REJECT  # put near the top, before proxy/direct rules",
+    "# NOTE: some apps may misbehave if their ad/analytics domains are blocked; report the app to whitelist it",
+    "",
+]
+(ROOT / "rule" / "AdBlock.list").write_text("\n".join(ad_header + ad_keep) + "\n")
+print(f"ad_rules={len(ad_keep)}")

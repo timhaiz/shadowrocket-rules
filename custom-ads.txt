@@ -1,0 +1,18 @@
+# 手动补充广告规则：一行一条，格式同规则集（DOMAIN-SUFFIX / DOMAIN-KEYWORD / DOMAIN）
+# 穿山甲（字节跳动广告 SDK，App 启动广告主力）
+DOMAIN-KEYWORD,pangle
+DOMAIN-KEYWORD,pangolin
+DOMAIN-SUFFIX,pangle.io
+# 广点通 / 优量汇（腾讯广告）
+DOMAIN-SUFFIX,gdt.qq.com
+DOMAIN-SUFFIX,adsmind.gdtimg.com
+# Google 广告
+DOMAIN-KEYWORD,googleads
+DOMAIN-KEYWORD,doubleclick
+DOMAIN-SUFFIX,doubleclick.net
+DOMAIN-SUFFIX,googlesyndication.com
+DOMAIN-SUFFIX,googleadservices.com
+# 百度移动广告
+DOMAIN-KEYWORD,mobads
+# 阿里妈妈
+DOMAIN-SUFFIX,tanx.com
