@@ -18,8 +18,8 @@ RULE-SET,https://raw.githubusercontent.com/timhaiz/shadowrocket-rules/main/rule/
 
 ## 维护
 
-- 想加域名：编辑 `custom.txt`（一行一个，子域名自动覆盖），push 后 GitHub Actions 自动重建。
-- 每周一自动从上游拉最新名单重建：gfwlist + blackmatrix7 Proxy + ACL4SSR ProxyLite。
+- 想加域名：编辑 `custom.txt`（一行一个，子域名自动覆盖），每周一自动重建时带上；急用喊维护者手动重建。
+- 每周一自动从上游拉最新名单重建并推送：gfwlist + blackmatrix7 Proxy + ACL4SSR ProxyLite。
 - 手动重建：`python3 build.py`
 
 文件里只有域名名单，没有节点和账号信息。
