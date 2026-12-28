@@ -1,7 +1,7 @@
 # NAME: AdBlock
 # App 启动广告/广告 SDK（穿山甲、广点通、Google Ads 等）-> REJECT
 # UPDATED: 2026-12-28
-# TOTAL: 1821
+# TOTAL: 1822
 # SOURCES: ACL4SSR BanAD + BanProgramAD + blackmatrix7 Advertising + custom-ads.txt
 # USAGE: RULE-SET,<this-file-url>,REJECT  # put near the top, before proxy/direct rules
 # NOTE: some apps may misbehave if their ad/analytics domains are blocked; report the app to whitelist it
@@ -506,7 +506,6 @@ DOMAIN-SUFFIX,adsfile.bssdlbig.kugou.com
 DOMAIN-SUFFIX,adsfile.qq.com
 DOMAIN-SUFFIX,adshownew.it168.com
 DOMAIN-SUFFIX,adslot.uc.cn
-DOMAIN-SUFFIX,adsmind.gdtimg.com
 DOMAIN-SUFFIX,adsmogo.com
 DOMAIN-SUFFIX,adsmogo.org
 DOMAIN-SUFFIX,adsrvr.org
@@ -871,6 +870,7 @@ DOMAIN-SUFFIX,dzl.baidu.com
 DOMAIN-SUFFIX,e.aa985.cn
 DOMAIN-SUFFIX,e.baidu.cn
 DOMAIN-SUFFIX,e.baidu.com
+DOMAIN-SUFFIX,e.kuaishou.com
 DOMAIN-SUFFIX,e.nexac.com
 DOMAIN-SUFFIX,e.qq.com
 DOMAIN-SUFFIX,e.stat.ykimg.com
@@ -959,6 +959,7 @@ DOMAIN-SUFFIX,ganjituiguang.ganji.com
 DOMAIN-SUFFIX,gb.corp.163.com
 DOMAIN-SUFFIX,gcapi.sy.kugou.com
 DOMAIN-SUFFIX,gdt.qq.com
+DOMAIN-SUFFIX,gdtimg.com
 DOMAIN-SUFFIX,gemini.yahoo.com
 DOMAIN-SUFFIX,gentags.net
 DOMAIN-SUFFIX,geo.yahoo.com
