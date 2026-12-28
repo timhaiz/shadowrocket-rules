@@ -1,0 +1,9 @@
+#!name=航旅纵横去开屏广告
+#!desc=拦截开屏广告图片（oss.umetrip.com/fs/advert/polite），不影响航班/值机/商城图片。需开启 MITM 并信任证书。
+#!author=timhaiz
+
+[URL Rewrite]
+^https?:\/\/oss\.umetrip\.com\/fs\/advert\/polite reject
+
+[MITM]
+hostname = %APPEND% oss.umetrip.com
