@@ -1,7 +1,7 @@
 # NAME: AdBlock
 # App 启动广告/广告 SDK（穿山甲、广点通、Google Ads 等）-> REJECT
 # UPDATED: 2026-12-28
-# TOTAL: 1819
+# TOTAL: 1821
 # SOURCES: ACL4SSR BanAD + BanProgramAD + blackmatrix7 Advertising + custom-ads.txt
 # USAGE: RULE-SET,<this-file-url>,REJECT  # put near the top, before proxy/direct rules
 # NOTE: some apps may misbehave if their ad/analytics domains are blocked; report the app to whitelist it
@@ -9,10 +9,12 @@
 DOMAIN,adsmind.apdcdn.tc.qq.com
 DOMAIN,adsmind.gdtimg.com
 DOMAIN,adsmind.tc.qq.com
+DOMAIN,discardrp.umetrip.com
 DOMAIN,pgdt.gtimg.cn
 DOMAIN,pgdt.gtimg.com
 DOMAIN,pgdt.ugdtimg.com
 DOMAIN,splashqqlive.gtimg.com
+DOMAIN,startup.umetrip.com
 DOMAIN,wa.gtimg.com
 DOMAIN,wxsnsdy.wxs.qq.com
 DOMAIN,wxsnsdythumb.wxs.qq.com

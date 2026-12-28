@@ -16,3 +16,6 @@ DOMAIN-SUFFIX,googleadservices.com
 DOMAIN-KEYWORD,mobads
 # 阿里妈妈
 DOMAIN-SUFFIX,tanx.com
+# 航旅纵横开屏广告接口（oss.umetrip.com 是图片存储整域不能拦，只拦开屏接口域名）
+DOMAIN,startup.umetrip.com
+DOMAIN,discardrp.umetrip.com
