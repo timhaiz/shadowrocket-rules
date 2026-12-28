@@ -27,3 +27,5 @@ DOMAIN-SUFFIX,e.kuaishou.com
 DOMAIN-SUFFIX,adukwai.com
 # 京东广告（读不舍手抓包确认，jd.com 整域不能拦）
 DOMAIN,im-x.jd.com
+# 字节 mssdk 广告/风控 SDK（读不舍手抓包确认）
+DOMAIN,mssdk.volces.com
