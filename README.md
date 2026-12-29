@@ -20,6 +20,19 @@ RULE-SET,https://raw.githubusercontent.com/timhaiz/shadowrocket-rules/main/rule/
 
 放在规则最前面（代理/直连规则之前）。覆盖穿山甲、广点通/优量汇、Google Ads、百度移动广告、阿里妈妈等。个别 App 若因广告域名被拦出现异常，把 App 名报给维护者加白名单。
 
+
+## App 解锁（模块）
+
+### 读不舍手 VIP
+
+在「配置 → 模块 → 右上角 ＋」添加下面的模块地址，并打开该模块开关：
+
+```
+https://raw.githubusercontent.com/timhaiz/shadowrocket-rules/main/ReaderVip.sgmodule
+```
+
+需开启 MITM 并安装、信任 Shadowrocket 证书（设置 → 通用 → 关于本机 → 证书信任设置）。模块会把读不舍手的 RevenueCat 订阅查询响应改写为有效会员（`com.valo.reader.vip2.year`，到期 2099-09-30），不改动其他接口；脚本在 `scripts/dbss-vip.js`。开启小火箭连接后重新打开读不舍手即可。
+
 ## 用法（完整配置）
 
 下载 `BlockedProxy.conf` 存到 iCloud Drive，在小火箭「配置」里从文件导入并启用。注意这会替换你现有配置里的策略组和广告拦截规则，一般不如上面加一条规则集。
