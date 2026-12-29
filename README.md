@@ -28,10 +28,10 @@ RULE-SET,https://raw.githubusercontent.com/timhaiz/shadowrocket-rules/main/rule/
 在「配置 → 模块 → 右上角 ＋」添加下面的模块地址，并打开该模块开关：
 
 ```
-https://raw.githubusercontent.com/timhaiz/shadowrocket-rules/main/ReaderVip.sgmodule
+https://raw.githubusercontent.com/timhaiz/shadowrocket-rules/main/ReaderVip2.sgmodule
 ```
 
-需开启 MITM 并安装、信任 Shadowrocket 证书（设置 → 通用 → 关于本机 → 证书信任设置）。模块会把读不舍手的 RevenueCat 订阅查询响应改写为有效会员（`com.valo.reader.vip2.year`，到期 2099-09-30），不改动其他接口；脚本在 `scripts/dbss-vip.js`。开启小火箭连接后重新打开读不舍手即可。
+需开启 MITM 并安装、信任 Shadowrocket 证书（设置 → 通用 → 关于本机 → 证书信任设置）。模块会把读不舍手的 RevenueCat 订阅查询响应改写为有效会员（`com.valo.reader.vip2.year`，到期 2099-09-30），不改动其他接口；脚本在 `scripts/dbss-vip-v3.js`。开启小火箭连接后重新打开读不舍手即可。
 
 ## 用法（完整配置）
 

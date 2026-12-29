@@ -4,7 +4,7 @@
  * 匹配接口：/v1/subscribers/<app_user_id> 与 /v1/receipts
  * 效果：把 RevenueCat 的订阅状态改写为有效会员
  *       entitlement: com.valo.reader.vip2.year  到期: 2099-09-30
- * 配合 ReaderVip.sgmodule 使用（模块里已配置匹配规则与 MITM 域名）。
+ * 配合 ReaderVip2.sgmodule 使用（模块里已配置匹配规则与 MITM 域名）。
  */
 (function () {
   try { console.log("[ReaderVip] hit " + (($request && $request.url) || "")); } catch (e) {}
