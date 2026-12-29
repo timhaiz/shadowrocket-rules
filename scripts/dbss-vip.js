@@ -52,7 +52,7 @@
   out.subscriber.subscriptions[ENT] = {
     original_purchase_date: ORIGINAL_PURCHASE,
     expires_date: EXPIRES,
-    is_sandbox: true,
+    is_sandbox: false,
     refunded_at: null,
     store_transaction_id: "2000000544649818",
     unsubscribe_detected_at: null,
